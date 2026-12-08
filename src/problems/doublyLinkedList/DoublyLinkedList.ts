@@ -61,7 +61,55 @@ export default class DoublyLinkedList<T> {
     this.tail.next = node;
     this.tail = node;
   }
-  remove(item: T): T | undefined {}
-  get(idx: number): T | undefined {}
-  remoteAt(item: T, index: number): void {}
+  remove(item: T): T | undefined {
+    let curr = this.head;
+    for (let i = 0; curr && i < this.length; i++) {
+      if (curr.value === item) {
+        break;
+      }
+      curr = curr.next;
+    }
+    if (!curr) {
+      return;
+    }
+    this.length--;
+    if (this.length === 0) {
+      const out = this.head?.value;
+      this.head = this.tail = undefined;
+      return out;
+    }
+    if (curr.prev) {
+      curr.prev = curr.next;
+    }
+    if (curr.next) {
+      curr.next = curr.prev;
+    }
+    if (curr === this.head) {
+      this.head = curr.next;
+    }
+    if (curr === this.tail) {
+      this.tail = curr.prev;
+    }
+    curr.prev = curr.next = undefined;
+    return curr.value;
+  }
+  get(idx: number): T | undefined {
+    const node = this.getAt(idx);
+    return node?.value;
+  }
+  remoteAt(item: T, idx: number): void {
+    const node = this.getAt(idx);
+    if (!node) {
+      return undefined;
+    }
+  }
+
+  private getAt(idx: number): Node<T> | undefined {
+    let curr = this.head;
+    for (let i = 0; curr && i < idx; i++) {
+      curr = curr.next;
+    }
+    curr = curr as Node<T>;
+    return curr;
+  }
 }

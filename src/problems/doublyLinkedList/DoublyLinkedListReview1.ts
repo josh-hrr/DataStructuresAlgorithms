@@ -61,4 +61,38 @@ export default class DoublyLinkedListReview1<T> {
       curr.prev.next = node;
     }
   }
+  remove(item: T): T | undefined {
+    let curr = this.head;
+    for (let i = 0; curr && i < this.length; i++) {
+      if (curr.value === item) {
+        break;
+      }
+      curr = curr.next;
+    }
+    if (!curr) {
+      return;
+    }
+    if (this.length === 0) {
+      let out = this.head?.value;
+      curr.next = undefined;
+      curr.prev = undefined;
+      return out;
+    }
+    this.length--;
+    if (curr.prev) {
+      curr.prev = curr.next;
+    }
+    if (curr.next) {
+      curr.next = curr.prev;
+    }
+    if (curr === this.head) {
+      this.head = curr.next;
+    }
+    if (curr === this.tail) {
+      this.tail = curr.prev;
+    }
+    curr.next = undefined;
+    curr.prev = undefined;
+    return curr.value;
+  }
 }
