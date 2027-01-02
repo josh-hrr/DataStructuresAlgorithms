@@ -16,9 +16,11 @@ export default function bfs(head: BinaryNode<number>, needle: number): boolean {
     if (curr.value === needle) {
       return true;
     }
+    //left
     if (curr.left) {
       q.push(curr.left);
     }
+    //right
     if (curr.right) {
       q.push(curr.right);
     }
